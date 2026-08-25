@@ -1,6 +1,4 @@
 
-## 7. GitHub
-
 ```bash
 git init
 git add .
