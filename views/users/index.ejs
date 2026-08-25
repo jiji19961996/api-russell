@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Utilisateurs</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <%- include('../partials/nav') %>
+  <main class="container">
+    <h1>Gestion des utilisateurs</h1>
+
+    <form method="post" action="/ui/users" class="card grid">
+      <input name="username" placeholder="Nom utilisateur" required>
+      <input type="email" name="email" placeholder="Email" required>
+      <input type="password" name="password" placeholder="Mot de passe (8+ caractères)" minlength="8" required>
+      <button type="submit">Créer</button>
+    </form>
+
+    <table>
+      <thead><tr><th>Utilisateur</th><th>Email</th><th>Actions</th></tr></thead>
+      <tbody>
+      <% users.forEach(u => { %>
+        <tr>
+          <td colspan="2">
+            <form method="post" action="/ui/users/<%= u._id %>/update" class="inline">
+              <input name="username" value="<%= u.username %>" required>
+              <input type="email" name="email" value="<%= u.email %>" required>
+              <input type="password" name="password" placeholder="Nouveau mot de passe">
+              <button type="submit">Modifier</button>
+            </form>
+          </td>
+          <td>
+            <% if (currentUser && currentUser.id !== u._id.toString()) { %>
+              <form method="post" action="/ui/users/<%= u._id %>/delete">
+                <button class="danger" type="submit">Supprimer</button>
+              </form>
+            <% } else { %>
+              <span>Compte connecté</span>
+            <% } %>
+          </td>
+        </tr>
+      <% }) %>
+      </tbody>
+    </table>
+  </main>
+</body>
+</html>

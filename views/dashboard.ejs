@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tableau de bord - Russell</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <%- include('partials/nav') %>
+  <main class="container">
+    <h1>Tableau de bord</h1>
+    <div class="card">
+      <p><strong>Utilisateur :</strong> <%= user.username %></p>
+      <p><strong>Email :</strong> <%= user.email %></p>
+      <p><strong>Date :</strong> <%= today.toLocaleDateString('fr-FR') %></p>
+    </div>
+
+    <h2>Réservations en cours</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Catway</th>
+          <th>Client</th>
+          <th>Bateau</th>
+          <th>Début</th>
+          <th>Fin</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% currentReservations.forEach(r => { %>
+          <tr>
+            <td><%= r.catwayNumber %></td>
+            <td><%= r.clientName %></td>
+            <td><%= r.boatName %></td>
+            <td><%= new Date(r.startDate).toLocaleDateString('fr-FR') %></td>
+            <td><%= new Date(r.endDate).toLocaleDateString('fr-FR') %></td>
+          </tr>
+        <% }) %>
+        <% if (currentReservations.length === 0) { %>
+          <tr><td colspan="5">Aucune réservation en cours.</td></tr>
+        <% } %>
+      </tbody>
+    </table>
+  </main>
+</body>
+</html>

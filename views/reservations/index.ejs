@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Réservations</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <%- include('../partials/nav') %>
+  <main class="container">
+    <h1>Gestion des réservations</h1>
+
+    <form method="post" action="/ui/reservations" class="card grid">
+      <select name="catwayNumber" required>
+        <% catways.forEach(c => { %>
+          <option value="<%= c.catwayNumber %>">Catway <%= c.catwayNumber %></option>
+        <% }) %>
+      </select>
+      <input name="clientName" placeholder="Client" required>
+      <input name="boatName" placeholder="Bateau" required>
+      <input type="date" name="startDate" required>
+      <input type="date" name="endDate" required>
+      <button type="submit">Créer</button>
+    </form>
+
+    <table>
+      <thead>
+        <tr><th>Catway</th><th>Client</th><th>Bateau</th><th>Début</th><th>Fin</th><th>Actions</th></tr>
+      </thead>
+      <tbody>
+      <% reservations.forEach(r => { %>
+        <tr>
+          <td><%= r.catwayNumber %></td>
+          <td colspan="4">
+            <form method="post" action="/ui/reservations/<%= r._id %>/update" class="inline">
+              <input name="clientName" value="<%= r.clientName %>" required>
+              <input name="boatName" value="<%= r.boatName %>" required>
+              <input type="date" name="startDate" value="<%= new Date(r.startDate).toISOString().slice(0,10) %>" required>
+              <input type="date" name="endDate" value="<%= new Date(r.endDate).toISOString().slice(0,10) %>" required>
+              <button type="submit">Modifier</button>
+            </form>
+          </td>
+          <td>
+            <form method="post" action="/ui/reservations/<%= r._id %>/delete">
+              <button class="danger" type="submit">Supprimer</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+      </tbody>
+    </table>
+  </main>
+</body>
+</html>
